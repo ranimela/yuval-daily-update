@@ -15,7 +15,10 @@ import {
   getDailyRomanFact,
   getScientistBornToday,
 } from "@/lib/bonusData";
-import { getDailyTerm, getDailyThinkPrompt } from "@/lib/dailyCurated";
+import {
+  fetchDailyThinkPrompt,
+  getDailyTerm,
+} from "@/lib/dailyCurated";
 import { getDbClient } from "@/lib/db/client";
 import { loadDailyFeed } from "@/lib/feedService";
 import { createCorrelationId } from "@/lib/logger";
@@ -34,9 +37,10 @@ export default async function HomePage() {
   const sql = getDbClient();
   const feed = await loadDailyFeed(sql, correlationId);
 
-  const [dailyFact, chessPuzzle] = await Promise.all([
+  const [dailyFact, chessPuzzle, dailyThink] = await Promise.all([
     fetchDailyUselessFact(feed.editionDate),
     fetchDailyChessPuzzle(),
+    fetchDailyThinkPrompt(feed.editionDate),
   ]);
 
   const historyHealth = feed.health.find((h) => h.category === "history_events");
@@ -51,7 +55,6 @@ export default async function HomePage() {
     .toUpperCase();
 
   const dailyTerm = getDailyTerm(feed.editionDate);
-  const dailyThink = getDailyThinkPrompt(feed.editionDate);
   const romanFact = getDailyRomanFact(feed.editionDate);
   const scientist = getScientistBornToday(feed.editionDate);
   const warTimelines = getWarTimelineEntries(feed.editionDate);

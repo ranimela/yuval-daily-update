@@ -1,6 +1,7 @@
 import mathTerms from "@/data/terms-math.json";
 import statsTerms from "@/data/terms-stats.json";
 import techTerms from "@/data/terms-tech.json";
+import { sanitizeHttpUrl, sanitizePlainText } from "@/lib/sanitize";
 
 export interface DailyTerm {
   category: "Math" | "Stats" | "Tech";
@@ -163,4 +164,102 @@ export function getDailyThinkPrompt(editionDate: string): DailyThinkPrompt {
 
 export function getDailyUselessFact(editionDate: string): string {
   return USELESS_FACTS[getDayIndex(editionDate) % USELESS_FACTS.length];
+}
+
+const EXCLUDED_PHILOSOPHY_PATTERNS =
+  /^(list of|thought experiment$|index of)|\((tv series|film|novel|album|song|video game)\)/i;
+
+/**
+ * Fetch a daily philosophy concept from Wikipedia Category:Thought_experiments with curated fallback.
+ */
+export async function fetchDailyThinkPrompt(editionDate: string): Promise<DailyThinkPrompt> {
+  const fallback = getDailyThinkPrompt(editionDate);
+  const categoryName = process.env.PHILOSOPHY_WIKI_CATEGORY?.trim() || "Thought_experiments";
+  const listUrl = `https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(
+    categoryName
+  )}&cmlimit=500&format=json`;
+
+  try {
+    const listRes = await fetch(listUrl, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+      },
+      signal: AbortSignal.timeout(4000),
+      next: { revalidate: 86400 },
+    });
+    if (!listRes.ok) {
+      return fallback;
+    }
+
+    const listData = (await listRes.json()) as {
+      query?: { categorymembers?: Array<{ ns?: number; title?: unknown }> };
+    };
+    const members = (listData.query?.categorymembers ?? []).filter(
+      (m): m is { ns: number; title: string } =>
+        m.ns === 0 &&
+        typeof m.title === "string" &&
+        !EXCLUDED_PHILOSOPHY_PATTERNS.test(m.title.trim())
+    );
+    if (members.length === 0) {
+      return fallback;
+    }
+
+    const chosen = members[getDayIndex(editionDate) % members.length];
+    const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(
+      chosen.title.replace(/ /g, "_")
+    )}`;
+    const summaryRes = await fetch(summaryUrl, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+      },
+      signal: AbortSignal.timeout(4000),
+      next: { revalidate: 86400 },
+    });
+    if (!summaryRes.ok) {
+      return fallback;
+    }
+
+    const summaryData = (await summaryRes.json()) as {
+      title?: unknown;
+      extract?: unknown;
+      content_urls?: { desktop?: { page?: unknown } };
+    };
+    const title = sanitizePlainText(
+      typeof summaryData.title === "string" ? summaryData.title : chosen.title,
+      100
+    );
+    const extract = sanitizePlainText(
+      typeof summaryData.extract === "string" ? summaryData.extract : "",
+      260
+    );
+    const deeperUrl =
+      sanitizeHttpUrl(
+        typeof summaryData.content_urls?.desktop?.page === "string"
+          ? summaryData.content_urls.desktop.page
+          : null
+      ) ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(chosen.title.replace(/ /g, "_"))}`;
+
+    if (!title || !extract) {
+      return fallback;
+    }
+
+    const curatedMatch = THINK_PROMPTS.find(
+      (p) => p.title.toLowerCase().includes(title.toLowerCase()) || title.toLowerCase().includes(p.title.toLowerCase())
+    );
+
+    return {
+      title,
+      question: extract,
+      twoWays: curatedMatch?.twoWays ?? [
+        "What intuition or real-world rule does this idea challenge?",
+        "How would you answer if you had to decide in real life?",
+      ],
+      deeperLabel: `Wikipedia: ${title}`,
+      deeperUrl,
+    };
+  } catch {
+    return fallback;
+  }
 }
