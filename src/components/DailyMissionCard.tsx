@@ -20,35 +20,30 @@ type QuestId = "history" | "news" | "term" | "think";
 const QUESTS: Array<{
   id: QuestId;
   label: string;
-  bgClass: string;
   href: string;
   icon: React.ReactNode;
 }> = [
   {
     id: "history",
     label: "History",
-    bgClass: "bg-dose-orange",
     href: "#history",
     icon: <HourglassIcon size={18} />,
   },
   {
     id: "news",
     label: "News",
-    bgClass: "bg-dose-red",
     href: "#news",
     icon: <NewspaperIcon size={18} />,
   },
   {
     id: "term",
     label: "Term of the day",
-    bgClass: "bg-dose-purple",
     href: "#term",
     icon: <LightbulbIcon size={18} />,
   },
   {
     id: "think",
     label: "Think about it",
-    bgClass: "bg-dose-teal",
     href: "#think",
     icon: <SpeechBubbleIcon size={18} />,
   },
@@ -181,7 +176,8 @@ export const DailyMissionCard = ({
           return (
             <div
               key={quest.id}
-              className={`relative flex min-h-[92px] flex-col justify-between gap-2 rounded-[14px] border-[3px] border-ink p-2.5 text-ink shadow-tile ${quest.bgClass}`}
+              style={{ backgroundColor: palette.tileColors[quest.id] }}
+              className="relative flex min-h-[92px] flex-col justify-between gap-2 rounded-[14px] border-[3px] border-ink p-2.5 text-ink shadow-tile"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full border-[3px] border-ink bg-white">

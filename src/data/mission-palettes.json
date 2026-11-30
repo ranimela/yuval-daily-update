@@ -1,56 +1,758 @@
 [
-  {"name":"Cobalt Arcade","cardBg":"#1d4ed8","cardShadow":"#ffd23f","dateColor":"#ffd23f","dateShadow":"#111111","accentColor":"#a7f3d0"},
-  {"name":"Cyber Violet","cardBg":"#6d28d9","cardShadow":"#3ddbc0","dateColor":"#5eead4","dateShadow":"#111111","accentColor":"#ffd23f"},
-  {"name":"Sunset Crimson","cardBg":"#be123c","cardShadow":"#ffd23f","dateColor":"#fde047","dateShadow":"#111111","accentColor":"#99f6e4"},
-  {"name":"Bubblegum Plum","cardBg":"#86198f","cardShadow":"#ff9ecb","dateColor":"#fbcfe8","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Emerald Quest","cardBg":"#047857","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#a5f3fc"},
-  {"name":"Deep Teal","cardBg":"#0f766e","cardShadow":"#ff8a3d","dateColor":"#fdba74","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Indigo Spark","cardBg":"#4338ca","cardShadow":"#38bdf8","dateColor":"#7dd3fc","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Burnt Tangerine","cardBg":"#c2410c","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#bae6fd"},
-  {"name":"Grape Soda","cardBg":"#7e22ce","cardShadow":"#f472b6","dateColor":"#f9a8d4","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Ocean Splash","cardBg":"#0369a1","cardShadow":"#22d3ee","dateColor":"#67e8f9","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Jungle Green","cardBg":"#15803d","cardShadow":"#bef264","dateColor":"#d9f99d","dateShadow":"#111111","accentColor":"#fbcfe8"},
-  {"name":"Ruby Pop","cardBg":"#9f1239","cardShadow":"#fda4af","dateColor":"#fecdd3","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Electric Blue","cardBg":"#2563eb","cardShadow":"#5eead4","dateColor":"#99f6e4","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Magenta Crush","cardBg":"#a21caf","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#7dd3fc"},
-  {"name":"Forest Mint","cardBg":"#166534","cardShadow":"#86efac","dateColor":"#bbf7d0","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Royal Amethyst","cardBg":"#5b21b6","cardShadow":"#c4b5fd","dateColor":"#ede9fe","dateShadow":"#111111","accentColor":"#5eead4"},
-  {"name":"Rustic Amber","cardBg":"#b45309","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#99f6e4"},
-  {"name":"Cerulean Sky","cardBg":"#0284c7","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#fbcfe8"},
-  {"name":"Berry Punch","cardBg":"#831843","cardShadow":"#f9a8d4","dateColor":"#fbcfe8","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Jade Temple","cardBg":"#065f46","cardShadow":"#6ee7b7","dateColor":"#a7f3d0","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Brick Hero","cardBg":"#991b1b","cardShadow":"#fca5a5","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#7dd3fc"},
-  {"name":"Lagoon Teal","cardBg":"#115e59","cardShadow":"#2dd4bf","dateColor":"#99f6e4","dateShadow":"#111111","accentColor":"#fda4af"},
-  {"name":"Sapphire","cardBg":"#1e40af","cardShadow":"#93c5fd","dateColor":"#dbeafe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Orchid Glow","cardBg":"#701a75","cardShadow":"#f0abfc","dateColor":"#fae8ff","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Pinecone","cardBg":"#14532d","cardShadow":"#bef264","dateColor":"#ecfccb","dateShadow":"#111111","accentColor":"#fdba74"},
-  {"name":"Copper Flame","cardBg":"#9a3412","cardShadow":"#fdba74","dateColor":"#ffedd5","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Denim Pop","cardBg":"#1e3a8a","cardShadow":"#60a5fa","dateColor":"#bfdbfe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Fuchsia Fizz","cardBg":"#9d174d","cardShadow":"#fbcfe8","dateColor":"#fdf2f8","dateShadow":"#111111","accentColor":"#a7f3d0"},
-  {"name":"Turquoise Bay","cardBg":"#0e7490","cardShadow":"#67e8f9","dateColor":"#cffafe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Ultraviolet","cardBg":"#4c1d95","cardShadow":"#a78bfa","dateColor":"#ddd6fe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Scarlet Gold","cardBg":"#b91c1c","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#bae6fd"},
-  {"name":"Seafoam Deep","cardBg":"#134e4a","cardShadow":"#5eead4","dateColor":"#ccfbf1","dateShadow":"#111111","accentColor":"#fcd34d"},
-  {"name":"Periwinkle","cardBg":"#3730a3","cardShadow":"#a5b4fc","dateColor":"#e0e7ff","dateShadow":"#111111","accentColor":"#5eead4"},
-  {"name":"Terracotta","cardBg":"#7c2d12","cardShadow":"#fb923c","dateColor":"#fed7aa","dateShadow":"#111111","accentColor":"#a7f3d0"},
-  {"name":"Plum Berry","cardBg":"#581c87","cardShadow":"#e879f9","dateColor":"#f5d0fe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Marine Blue","cardBg":"#0c4a6e","cardShadow":"#38bdf8","dateColor":"#bae6fd","dateShadow":"#111111","accentColor":"#fef08a"},
-  {"name":"Cherry Pop","cardBg":"#881337","cardShadow":"#fb7185","dateColor":"#ffe4e6","dateShadow":"#111111","accentColor":"#5eead4"},
-  {"name":"Mossy Neon","cardBg":"#3f6212","cardShadow":"#bef264","dateColor":"#ecfccb","dateShadow":"#111111","accentColor":"#fbcfe8"},
-  {"name":"Iris Blue","cardBg":"#312e81","cardShadow":"#818cf8","dateColor":"#c7d2fe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Cinnamon","cardBg":"#78350f","cardShadow":"#fbbf24","dateColor":"#fef3c7","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Hot Raspberry","cardBg":"#be185d","cardShadow":"#f472b6","dateColor":"#fce7f3","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Cyan Reef","cardBg":"#155e75","cardShadow":"#22d3ee","dateColor":"#a5f3fc","dateShadow":"#111111","accentColor":"#fda4af"},
-  {"name":"Clover","cardBg":"#064e3b","cardShadow":"#34d399","dateColor":"#d1fae5","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Aubergine","cardBg":"#4a044e","cardShadow":"#f0abfc","dateColor":"#fae8ff","dateShadow":"#111111","accentColor":"#5eead4"},
-  {"name":"Azure Bolt","cardBg":"#075985","cardShadow":"#7dd3fc","dateColor":"#e0f2fe","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Cranberry","cardBg":"#7f1d1d","cardShadow":"#f87171","dateColor":"#fee2e2","dateShadow":"#111111","accentColor":"#a7f3d0"},
-  {"name":"Slate Violet","cardBg":"#4c1d95","cardShadow":"#c084fc","dateColor":"#f3e8ff","dateShadow":"#111111","accentColor":"#67e8f9"},
-  {"name":"Olive Spark","cardBg":"#365314","cardShadow":"#a3e635","dateColor":"#d9f99d","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Midnight Blue","cardBg":"#172554","cardShadow":"#60a5fa","dateColor":"#93c5fd","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Rosewood","cardBg":"#4c0519","cardShadow":"#fda4af","dateColor":"#ffe4e6","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Electric Indigo","cardBg":"#4f46e5","cardShadow":"#fde047","dateColor":"#fef08a","dateShadow":"#111111","accentColor":"#99f6e4"},
-  {"name":"Teal Lagoon","cardBg":"#0f766e","cardShadow":"#67e8f9","dateColor":"#cffafe","dateShadow":"#111111","accentColor":"#fbcfe8"},
-  {"name":"Deep Wine","cardBg":"#6b1d45","cardShadow":"#ff9ecb","dateColor":"#ffd6ea","dateShadow":"#111111","accentColor":"#fde047"},
-  {"name":"Pacific Blue","cardBg":"#1d4ed8","cardShadow":"#3ddbc0","dateColor":"#99f6e4","dateShadow":"#111111","accentColor":"#fde047"}
+  {
+    "name": "Cobalt Arcade",
+    "cardBg": "#1d4ed8",
+    "cardShadow": "#ffd23f",
+    "dateColor": "#ffd23f",
+    "dateShadow": "#111111",
+    "accentColor": "#a7f3d0",
+    "tileColors": {
+      "history": "#ff9f43",
+      "news": "#ff6b6b",
+      "term": "#c4b5fd",
+      "think": "#5eead4"
+    }
+  },
+  {
+    "name": "Cyber Violet",
+    "cardBg": "#6d28d9",
+    "cardShadow": "#3ddbc0",
+    "dateColor": "#5eead4",
+    "dateShadow": "#111111",
+    "accentColor": "#ffd23f",
+    "tileColors": {
+      "history": "#fde047",
+      "news": "#f9a8d4",
+      "term": "#93c5fd",
+      "think": "#6ee7b7"
+    }
+  },
+  {
+    "name": "Sunset Crimson",
+    "cardBg": "#be123c",
+    "cardShadow": "#ffd23f",
+    "dateColor": "#fde047",
+    "dateShadow": "#111111",
+    "accentColor": "#99f6e4",
+    "tileColors": {
+      "history": "#fdba74",
+      "news": "#fda4af",
+      "term": "#d8b4fe",
+      "think": "#67e8f9"
+    }
+  },
+  {
+    "name": "Bubblegum Plum",
+    "cardBg": "#86198f",
+    "cardShadow": "#ff9ecb",
+    "dateColor": "#fbcfe8",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#bef264",
+      "news": "#fb923c",
+      "term": "#f9a8d4",
+      "think": "#7dd3fc"
+    }
+  },
+  {
+    "name": "Emerald Quest",
+    "cardBg": "#047857",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#a5f3fc",
+    "tileColors": {
+      "history": "#fcd34d",
+      "news": "#f87171",
+      "term": "#a7f3d0",
+      "think": "#a5b4fc"
+    }
+  },
+  {
+    "name": "Deep Teal",
+    "cardBg": "#0f766e",
+    "cardShadow": "#ff8a3d",
+    "dateColor": "#fdba74",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#ffa270",
+      "news": "#ff9ecb",
+      "term": "#ffe5a0",
+      "think": "#3ddbc0"
+    }
+  },
+  {
+    "name": "Indigo Spark",
+    "cardBg": "#4338ca",
+    "cardShadow": "#38bdf8",
+    "dateColor": "#7dd3fc",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#86efac",
+      "news": "#fde047",
+      "term": "#f0abfc",
+      "think": "#7dd3fc"
+    }
+  },
+  {
+    "name": "Burnt Tangerine",
+    "cardBg": "#c2410c",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#bae6fd",
+    "tileColors": {
+      "history": "#ff8a3d",
+      "news": "#ff595e",
+      "term": "#b79cf2",
+      "think": "#3ddbc0"
+    }
+  },
+  {
+    "name": "Grape Soda",
+    "cardBg": "#7e22ce",
+    "cardShadow": "#f472b6",
+    "dateColor": "#f9a8d4",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#facc15",
+      "news": "#fb7185",
+      "term": "#99f6e4",
+      "think": "#c4b5fd"
+    }
+  },
+  {
+    "name": "Ocean Splash",
+    "cardBg": "#0369a1",
+    "cardShadow": "#22d3ee",
+    "dateColor": "#67e8f9",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#c9f2c7",
+      "news": "#ffd23f",
+      "term": "#ff9ecb",
+      "think": "#9fd8f0"
+    }
+  },
+  {
+    "name": "Jungle Green",
+    "cardBg": "#15803d",
+    "cardShadow": "#bef264",
+    "dateColor": "#d9f99d",
+    "dateShadow": "#111111",
+    "accentColor": "#fbcfe8",
+    "tileColors": {
+      "history": "#fef08a",
+      "news": "#fda4af",
+      "term": "#6ee7b7",
+      "think": "#93c5fd"
+    }
+  },
+  {
+    "name": "Ruby Pop",
+    "cardBg": "#9f1239",
+    "cardShadow": "#fda4af",
+    "dateColor": "#fecdd3",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#fb923c",
+      "news": "#f472b6",
+      "term": "#a3e635",
+      "think": "#38bdf8"
+    }
+  },
+  {
+    "name": "Electric Blue",
+    "cardBg": "#2563eb",
+    "cardShadow": "#5eead4",
+    "dateColor": "#99f6e4",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#d9f99d",
+      "news": "#fdba74",
+      "term": "#e9d5ff",
+      "think": "#67e8f9"
+    }
+  },
+  {
+    "name": "Magenta Crush",
+    "cardBg": "#a21caf",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#7dd3fc",
+    "tileColors": {
+      "history": "#ffd23f",
+      "news": "#ff758f",
+      "term": "#a7f350",
+      "think": "#48cae4"
+    }
+  },
+  {
+    "name": "Forest Mint",
+    "cardBg": "#166534",
+    "cardShadow": "#86efac",
+    "dateColor": "#bbf7d0",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#fecdd3",
+      "news": "#fde047",
+      "term": "#a5f3fc",
+      "think": "#d8b4fe"
+    }
+  },
+  {
+    "name": "Royal Amethyst",
+    "cardBg": "#5b21b6",
+    "cardShadow": "#c4b5fd",
+    "dateColor": "#ede9fe",
+    "dateShadow": "#111111",
+    "accentColor": "#5eead4",
+    "tileColors": {
+      "history": "#ffb703",
+      "news": "#ff6b6b",
+      "term": "#8ecae6",
+      "think": "#95d5b2"
+    }
+  },
+  {
+    "name": "Rustic Amber",
+    "cardBg": "#b45309",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#99f6e4",
+    "tileColors": {
+      "history": "#a7f3d0",
+      "news": "#f9a8d4",
+      "term": "#fde047",
+      "think": "#bae6fd"
+    }
+  },
+  {
+    "name": "Cerulean Sky",
+    "cardBg": "#0284c7",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#fbcfe8",
+    "tileColors": {
+      "history": "#fed7aa",
+      "news": "#fca5a5",
+      "term": "#c7d2fe",
+      "think": "#5eead4"
+    }
+  },
+  {
+    "name": "Berry Punch",
+    "cardBg": "#831843",
+    "cardShadow": "#f9a8d4",
+    "dateColor": "#fbcfe8",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#ff6b6b",
+      "news": "#c4b5fd",
+      "term": "#5eead4",
+      "think": "#ff9f43"
+    }
+  },
+  {
+    "name": "Jade Temple",
+    "cardBg": "#065f46",
+    "cardShadow": "#6ee7b7",
+    "dateColor": "#a7f3d0",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#f9a8d4",
+      "news": "#93c5fd",
+      "term": "#6ee7b7",
+      "think": "#fde047"
+    }
+  },
+  {
+    "name": "Brick Hero",
+    "cardBg": "#991b1b",
+    "cardShadow": "#fca5a5",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#7dd3fc",
+    "tileColors": {
+      "history": "#fda4af",
+      "news": "#d8b4fe",
+      "term": "#67e8f9",
+      "think": "#fdba74"
+    }
+  },
+  {
+    "name": "Lagoon Teal",
+    "cardBg": "#115e59",
+    "cardShadow": "#2dd4bf",
+    "dateColor": "#99f6e4",
+    "dateShadow": "#111111",
+    "accentColor": "#fda4af",
+    "tileColors": {
+      "history": "#fb923c",
+      "news": "#f9a8d4",
+      "term": "#7dd3fc",
+      "think": "#bef264"
+    }
+  },
+  {
+    "name": "Sapphire",
+    "cardBg": "#1e40af",
+    "cardShadow": "#93c5fd",
+    "dateColor": "#dbeafe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#f87171",
+      "news": "#a7f3d0",
+      "term": "#a5b4fc",
+      "think": "#fcd34d"
+    }
+  },
+  {
+    "name": "Orchid Glow",
+    "cardBg": "#701a75",
+    "cardShadow": "#f0abfc",
+    "dateColor": "#fae8ff",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#ff9ecb",
+      "news": "#ffe5a0",
+      "term": "#3ddbc0",
+      "think": "#ffa270"
+    }
+  },
+  {
+    "name": "Pinecone",
+    "cardBg": "#14532d",
+    "cardShadow": "#bef264",
+    "dateColor": "#ecfccb",
+    "dateShadow": "#111111",
+    "accentColor": "#fdba74",
+    "tileColors": {
+      "history": "#fde047",
+      "news": "#f0abfc",
+      "term": "#7dd3fc",
+      "think": "#86efac"
+    }
+  },
+  {
+    "name": "Copper Flame",
+    "cardBg": "#9a3412",
+    "cardShadow": "#fdba74",
+    "dateColor": "#ffedd5",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#ff595e",
+      "news": "#b79cf2",
+      "term": "#3ddbc0",
+      "think": "#ff8a3d"
+    }
+  },
+  {
+    "name": "Denim Pop",
+    "cardBg": "#1e3a8a",
+    "cardShadow": "#60a5fa",
+    "dateColor": "#bfdbfe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#fb7185",
+      "news": "#99f6e4",
+      "term": "#c4b5fd",
+      "think": "#facc15"
+    }
+  },
+  {
+    "name": "Fuchsia Fizz",
+    "cardBg": "#9d174d",
+    "cardShadow": "#fbcfe8",
+    "dateColor": "#fdf2f8",
+    "dateShadow": "#111111",
+    "accentColor": "#a7f3d0",
+    "tileColors": {
+      "history": "#ffd23f",
+      "news": "#ff9ecb",
+      "term": "#9fd8f0",
+      "think": "#c9f2c7"
+    }
+  },
+  {
+    "name": "Turquoise Bay",
+    "cardBg": "#0e7490",
+    "cardShadow": "#67e8f9",
+    "dateColor": "#cffafe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#fda4af",
+      "news": "#6ee7b7",
+      "term": "#93c5fd",
+      "think": "#fef08a"
+    }
+  },
+  {
+    "name": "Ultraviolet",
+    "cardBg": "#4c1d95",
+    "cardShadow": "#a78bfa",
+    "dateColor": "#ddd6fe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#f472b6",
+      "news": "#a3e635",
+      "term": "#38bdf8",
+      "think": "#fb923c"
+    }
+  },
+  {
+    "name": "Scarlet Gold",
+    "cardBg": "#b91c1c",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#bae6fd",
+    "tileColors": {
+      "history": "#fdba74",
+      "news": "#e9d5ff",
+      "term": "#67e8f9",
+      "think": "#d9f99d"
+    }
+  },
+  {
+    "name": "Seafoam Deep",
+    "cardBg": "#134e4a",
+    "cardShadow": "#5eead4",
+    "dateColor": "#ccfbf1",
+    "dateShadow": "#111111",
+    "accentColor": "#fcd34d",
+    "tileColors": {
+      "history": "#ff758f",
+      "news": "#a7f350",
+      "term": "#48cae4",
+      "think": "#ffd23f"
+    }
+  },
+  {
+    "name": "Periwinkle",
+    "cardBg": "#3730a3",
+    "cardShadow": "#a5b4fc",
+    "dateColor": "#e0e7ff",
+    "dateShadow": "#111111",
+    "accentColor": "#5eead4",
+    "tileColors": {
+      "history": "#fde047",
+      "news": "#a5f3fc",
+      "term": "#d8b4fe",
+      "think": "#fecdd3"
+    }
+  },
+  {
+    "name": "Terracotta",
+    "cardBg": "#7c2d12",
+    "cardShadow": "#fb923c",
+    "dateColor": "#fed7aa",
+    "dateShadow": "#111111",
+    "accentColor": "#a7f3d0",
+    "tileColors": {
+      "history": "#ff6b6b",
+      "news": "#8ecae6",
+      "term": "#95d5b2",
+      "think": "#ffb703"
+    }
+  },
+  {
+    "name": "Plum Berry",
+    "cardBg": "#581c87",
+    "cardShadow": "#e879f9",
+    "dateColor": "#f5d0fe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#f9a8d4",
+      "news": "#fde047",
+      "term": "#bae6fd",
+      "think": "#a7f3d0"
+    }
+  },
+  {
+    "name": "Marine Blue",
+    "cardBg": "#0c4a6e",
+    "cardShadow": "#38bdf8",
+    "dateColor": "#bae6fd",
+    "dateShadow": "#111111",
+    "accentColor": "#fef08a",
+    "tileColors": {
+      "history": "#fca5a5",
+      "news": "#c7d2fe",
+      "term": "#5eead4",
+      "think": "#fed7aa"
+    }
+  },
+  {
+    "name": "Cherry Pop",
+    "cardBg": "#881337",
+    "cardShadow": "#fb7185",
+    "dateColor": "#ffe4e6",
+    "dateShadow": "#111111",
+    "accentColor": "#5eead4",
+    "tileColors": {
+      "history": "#c4b5fd",
+      "news": "#5eead4",
+      "term": "#ff9f43",
+      "think": "#ff6b6b"
+    }
+  },
+  {
+    "name": "Mossy Neon",
+    "cardBg": "#3f6212",
+    "cardShadow": "#bef264",
+    "dateColor": "#ecfccb",
+    "dateShadow": "#111111",
+    "accentColor": "#fbcfe8",
+    "tileColors": {
+      "history": "#93c5fd",
+      "news": "#6ee7b7",
+      "term": "#fde047",
+      "think": "#f9a8d4"
+    }
+  },
+  {
+    "name": "Iris Blue",
+    "cardBg": "#312e81",
+    "cardShadow": "#818cf8",
+    "dateColor": "#c7d2fe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#d8b4fe",
+      "news": "#67e8f9",
+      "term": "#fdba74",
+      "think": "#fda4af"
+    }
+  },
+  {
+    "name": "Cinnamon",
+    "cardBg": "#78350f",
+    "cardShadow": "#fbbf24",
+    "dateColor": "#fef3c7",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#f9a8d4",
+      "news": "#7dd3fc",
+      "term": "#bef264",
+      "think": "#fb923c"
+    }
+  },
+  {
+    "name": "Hot Raspberry",
+    "cardBg": "#be185d",
+    "cardShadow": "#f472b6",
+    "dateColor": "#fce7f3",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#a7f3d0",
+      "news": "#a5b4fc",
+      "term": "#fcd34d",
+      "think": "#f87171"
+    }
+  },
+  {
+    "name": "Cyan Reef",
+    "cardBg": "#155e75",
+    "cardShadow": "#22d3ee",
+    "dateColor": "#a5f3fc",
+    "dateShadow": "#111111",
+    "accentColor": "#fda4af",
+    "tileColors": {
+      "history": "#ffe5a0",
+      "news": "#3ddbc0",
+      "term": "#ffa270",
+      "think": "#ff9ecb"
+    }
+  },
+  {
+    "name": "Clover",
+    "cardBg": "#064e3b",
+    "cardShadow": "#34d399",
+    "dateColor": "#d1fae5",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#f0abfc",
+      "news": "#7dd3fc",
+      "term": "#86efac",
+      "think": "#fde047"
+    }
+  },
+  {
+    "name": "Aubergine",
+    "cardBg": "#4a044e",
+    "cardShadow": "#f0abfc",
+    "dateColor": "#fae8ff",
+    "dateShadow": "#111111",
+    "accentColor": "#5eead4",
+    "tileColors": {
+      "history": "#b79cf2",
+      "news": "#3ddbc0",
+      "term": "#ff8a3d",
+      "think": "#ff595e"
+    }
+  },
+  {
+    "name": "Azure Bolt",
+    "cardBg": "#075985",
+    "cardShadow": "#7dd3fc",
+    "dateColor": "#e0f2fe",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#99f6e4",
+      "news": "#c4b5fd",
+      "term": "#facc15",
+      "think": "#fb7185"
+    }
+  },
+  {
+    "name": "Cranberry",
+    "cardBg": "#7f1d1d",
+    "cardShadow": "#f87171",
+    "dateColor": "#fee2e2",
+    "dateShadow": "#111111",
+    "accentColor": "#a7f3d0",
+    "tileColors": {
+      "history": "#ff9ecb",
+      "news": "#9fd8f0",
+      "term": "#c9f2c7",
+      "think": "#ffd23f"
+    }
+  },
+  {
+    "name": "Slate Violet",
+    "cardBg": "#4c1d95",
+    "cardShadow": "#c084fc",
+    "dateColor": "#f3e8ff",
+    "dateShadow": "#111111",
+    "accentColor": "#67e8f9",
+    "tileColors": {
+      "history": "#6ee7b7",
+      "news": "#93c5fd",
+      "term": "#fef08a",
+      "think": "#fda4af"
+    }
+  },
+  {
+    "name": "Olive Spark",
+    "cardBg": "#365314",
+    "cardShadow": "#a3e635",
+    "dateColor": "#d9f99d",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#a3e635",
+      "news": "#38bdf8",
+      "term": "#fb923c",
+      "think": "#f472b6"
+    }
+  },
+  {
+    "name": "Midnight Blue",
+    "cardBg": "#172554",
+    "cardShadow": "#60a5fa",
+    "dateColor": "#93c5fd",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#e9d5ff",
+      "news": "#67e8f9",
+      "term": "#d9f99d",
+      "think": "#fdba74"
+    }
+  },
+  {
+    "name": "Rosewood",
+    "cardBg": "#4c0519",
+    "cardShadow": "#fda4af",
+    "dateColor": "#ffe4e6",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#a7f350",
+      "news": "#48cae4",
+      "term": "#ffd23f",
+      "think": "#ff758f"
+    }
+  },
+  {
+    "name": "Electric Indigo",
+    "cardBg": "#4f46e5",
+    "cardShadow": "#fde047",
+    "dateColor": "#fef08a",
+    "dateShadow": "#111111",
+    "accentColor": "#99f6e4",
+    "tileColors": {
+      "history": "#a5f3fc",
+      "news": "#d8b4fe",
+      "term": "#fecdd3",
+      "think": "#fde047"
+    }
+  },
+  {
+    "name": "Teal Lagoon",
+    "cardBg": "#0f766e",
+    "cardShadow": "#67e8f9",
+    "dateColor": "#cffafe",
+    "dateShadow": "#111111",
+    "accentColor": "#fbcfe8",
+    "tileColors": {
+      "history": "#8ecae6",
+      "news": "#95d5b2",
+      "term": "#ffb703",
+      "think": "#ff6b6b"
+    }
+  },
+  {
+    "name": "Deep Wine",
+    "cardBg": "#6b1d45",
+    "cardShadow": "#ff9ecb",
+    "dateColor": "#ffd6ea",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#fde047",
+      "news": "#bae6fd",
+      "term": "#a7f3d0",
+      "think": "#f9a8d4"
+    }
+  },
+  {
+    "name": "Pacific Blue",
+    "cardBg": "#1d4ed8",
+    "cardShadow": "#3ddbc0",
+    "dateColor": "#99f6e4",
+    "dateShadow": "#111111",
+    "accentColor": "#fde047",
+    "tileColors": {
+      "history": "#c7d2fe",
+      "news": "#5eead4",
+      "term": "#fed7aa",
+      "think": "#fca5a5"
+    }
+  }
 ]

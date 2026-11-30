@@ -8,6 +8,12 @@ export interface MissionPalette {
   dateColor: string;
   dateShadow: string;
   accentColor: string;
+  tileColors: {
+    history: string;
+    news: string;
+    term: string;
+    think: string;
+  };
 }
 
 const PALETTES = palettesData as MissionPalette[];
