@@ -111,13 +111,22 @@ export const DailyMissionCard = ({
         className="pointer-events-none absolute right-3 top-[62px]"
         aria-hidden="true"
       >
-        <path d="M35 4L41 29L66 35L41 41L35 66L29 41L4 35L29 29Z" fill={palette.dateColor} />
+        <path
+          d="M35 4L41 29L66 35L41 41L35 66L29 41L4 35L29 29Z"
+          fill={palette.accentColor}
+          fillOpacity={0.85}
+        />
         <path
           d="M14 2L16 10L24 12L16 14L14 22L12 14L4 12L12 10Z"
-          fill="#fff"
+          fill="#ffffff"
+          fillOpacity={0.9}
           transform="translate(0 -2)"
         />
-        <path d="M58 50L60 56L66 58L60 60L58 66L56 60L50 58L56 56Z" fill={palette.accentColor} />
+        <path
+          d="M58 50L60 56L66 58L60 60L58 66L56 60L50 58L56 56Z"
+          fill={palette.tileColors.term}
+          fillOpacity={0.9}
+        />
       </svg>
 
       {/* Top row */}
