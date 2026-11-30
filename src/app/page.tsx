@@ -8,6 +8,7 @@ import { NewsSection } from "@/components/NewsSection";
 import { TermSection } from "@/components/TermSection";
 import { ThinkSection } from "@/components/ThinkSection";
 import { WarTimelineCard } from "@/components/WarTimelineCard";
+import { WordOfTheDaySection } from "@/components/WordOfTheDaySection";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import {
   fetchDailyChessPuzzle,
@@ -23,6 +24,7 @@ import { getDbClient } from "@/lib/db/client";
 import { loadDailyFeed } from "@/lib/feedService";
 import { createCorrelationId } from "@/lib/logger";
 import { getWarTimelineEntries, isWarEvent } from "@/lib/warTimelines";
+import { fetchDailyWordOfTheDay } from "@/lib/wordOfTheDay";
 
 export const dynamic = "force-dynamic";
 
@@ -37,10 +39,11 @@ export default async function HomePage() {
   const sql = getDbClient();
   const feed = await loadDailyFeed(sql, correlationId);
 
-  const [dailyFact, chessPuzzle, dailyThink] = await Promise.all([
+  const [dailyFact, chessPuzzle, dailyThink, wordOfTheDay] = await Promise.all([
     fetchDailyUselessFact(feed.editionDate),
     fetchDailyChessPuzzle(),
     fetchDailyThinkPrompt(feed.editionDate),
+    fetchDailyWordOfTheDay(),
   ]);
 
   const historyHealth = feed.health.find((h) => h.category === "history_events");
@@ -82,6 +85,9 @@ export default async function HomePage() {
           weekdayLabel={weekdayLabel}
           monthDayLabel={monthDayLabel}
         />
+
+        {/* 2b. Word of the Day */}
+        <WordOfTheDaySection word={wordOfTheDay} />
 
         {/* 3. Today in History */}
         <HistorySection

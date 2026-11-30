@@ -160,3 +160,20 @@ export const CompassIcon = ({ size = 20 }: { size?: number }) => (
     <path d="M15 9l-2 6-4 0 2-6z" />
   </svg>
 );
+
+export const BookOpenIcon = ({ size = 20 }: { size?: number }) => (
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#111111"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" />
+    <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
+  </svg>
+);

@@ -232,7 +232,7 @@ export async function fetchDailyThinkPrompt(editionDate: string): Promise<DailyT
     );
     const extract = sanitizePlainText(
       typeof summaryData.extract === "string" ? summaryData.extract : "",
-      260
+      2000
     );
     const deeperUrl =
       sanitizeHttpUrl(
