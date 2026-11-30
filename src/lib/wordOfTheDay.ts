@@ -9,6 +9,13 @@ export interface WordOfTheDay {
   url: string | null;
 }
 
+export interface HebrewWordOfTheDay {
+  word: string;
+  grammar: string | null;
+  definition: string;
+  url: string | null;
+}
+
 function unwrapCdata(value: string): string {
   return value.replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, "$1").trim();
 }
@@ -91,6 +98,138 @@ export async function fetchDailyWordOfTheDay(): Promise<WordOfTheDay> {
     }
     const xml = await res.text();
     return parseMerriamWebsterWotd(xml) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Parse the Hebrew Word of the Day block (<article class="wod">) from milononline.net.
+ */
+export function parseMilonOnlineWotd(html: string): HebrewWordOfTheDay | null {
+  const articleMatch = html.match(
+    /<article[^>]*class=["'][^"']*\bwod\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/i
+  );
+  if (!articleMatch) {
+    return null;
+  }
+  const block = articleMatch[1];
+
+  const linkMatch = block.match(
+    /<a[^>]*class=["'][^"']*wotd-word-link[^"']*["'][^>]*>([\s\S]*?)<\/a>/i
+  );
+  const wordRaw =
+    linkMatch?.[1] ??
+    block.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ??
+    "";
+  const word = sanitizePlainText(wordRaw, 80);
+  if (!word) {
+    return null;
+  }
+
+  let url: string | null = null;
+  const anchorTagMatch = block.match(
+    /<a[^>]*class=["'][^"']*wotd-word-link[^"']*["'][^>]*>/i
+  );
+  const hrefMatch = anchorTagMatch?.[0].match(/href=["']([^"']+)["']/i);
+  if (hrefMatch?.[1]) {
+    try {
+      url = sanitizeHttpUrl(new URL(hrefMatch[1], "https://www.milononline.net").toString());
+    } catch {
+      url = null;
+    }
+  }
+
+  const bodyMatch = block.match(/<p[^>]*class=["'][^"']*\bbody\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+  const definition = sanitizePlainText(bodyMatch?.[1] ?? "", 600);
+  if (!definition) {
+    return null;
+  }
+
+  const gramMatch = block.match(
+    /<p[^>]*class=["'][^"']*\bwotd-gram\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i
+  );
+  const rawGram = sanitizePlainText(gramMatch?.[1] ?? "", 300).replace(/^\[|\]$/g, "").trim();
+  const grammar = rawGram || null;
+
+  return {
+    word,
+    grammar,
+    definition,
+    url,
+  };
+}
+
+/**
+ * Extract the untruncated definition from a milononline.net entry page's meta description.
+ */
+export function parseMilonOnlineEntryDescription(html: string): string | null {
+  const metaMatch =
+    html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) ??
+    html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["']/i);
+  if (!metaMatch?.[1]) {
+    return null;
+  }
+  const cleaned = sanitizePlainText(metaMatch[1], 600)
+    .replace(/\s*\|\s*מילון אבניאון\.?$/, "")
+    .replace(/^[^:]{1,40}:\s*/, "")
+    .trim();
+  return cleaned || null;
+}
+
+/**
+ * Scrape today's Hebrew Word of the Day from milononline.net once per day.
+ */
+export async function fetchDailyHebrewWordOfTheDay(): Promise<HebrewWordOfTheDay> {
+  const fallback: HebrewWordOfTheDay = {
+    word: "הַשְׁרָאָה",
+    grammar: 'ש"ע; נ\'',
+    definition: "התעוררות רוחנית או יצירתית; השפעה מעוררת מחשבה.",
+    url: "https://www.milononline.net",
+  };
+
+  try {
+    const res = await fetch("https://www.milononline.net", {
+      headers: {
+        Accept: "text/html,application/xhtml+xml",
+        "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+      },
+      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 86400 },
+    });
+    if (!res.ok) {
+      return fallback;
+    }
+    const html = await res.text();
+    const parsed = parseMilonOnlineWotd(html);
+    if (!parsed) {
+      return fallback;
+    }
+
+    // Homepage snippet is sometimes ellipsized; try fetching the full meta description if needed.
+    if ((parsed.definition.endsWith("…") || parsed.definition.endsWith("...")) && parsed.url) {
+      try {
+        const entryRes = await fetch(parsed.url, {
+          headers: {
+            Accept: "text/html,application/xhtml+xml",
+            "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+          },
+          signal: AbortSignal.timeout(3000),
+          next: { revalidate: 86400 },
+        });
+        if (entryRes.ok) {
+          const entryHtml = await entryRes.text();
+          const fullDef = parseMilonOnlineEntryDescription(entryHtml);
+          if (fullDef && fullDef.length >= parsed.definition.length) {
+            return { ...parsed, definition: fullDef };
+          }
+        }
+      } catch {
+        // Keep the homepage definition if the entry page times out.
+      }
+    }
+
+    return parsed;
   } catch {
     return fallback;
   }

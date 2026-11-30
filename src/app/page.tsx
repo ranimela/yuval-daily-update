@@ -8,6 +8,7 @@ import { NewsSection } from "@/components/NewsSection";
 import { TermSection } from "@/components/TermSection";
 import { ThinkSection } from "@/components/ThinkSection";
 import { WarTimelineCard } from "@/components/WarTimelineCard";
+import { HebrewWordOfTheDaySection } from "@/components/HebrewWordOfTheDaySection";
 import { WordOfTheDaySection } from "@/components/WordOfTheDaySection";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import {
@@ -24,7 +25,7 @@ import { getDbClient } from "@/lib/db/client";
 import { loadDailyFeed } from "@/lib/feedService";
 import { createCorrelationId } from "@/lib/logger";
 import { getWarTimelineEntries, isWarEvent } from "@/lib/warTimelines";
-import { fetchDailyWordOfTheDay } from "@/lib/wordOfTheDay";
+import { fetchDailyHebrewWordOfTheDay, fetchDailyWordOfTheDay } from "@/lib/wordOfTheDay";
 
 export const dynamic = "force-dynamic";
 
@@ -39,11 +40,12 @@ export default async function HomePage() {
   const sql = getDbClient();
   const feed = await loadDailyFeed(sql, correlationId);
 
-  const [dailyFact, chessPuzzle, dailyThink, wordOfTheDay] = await Promise.all([
+  const [dailyFact, chessPuzzle, dailyThink, wordOfTheDay, hebrewWordOfTheDay] = await Promise.all([
     fetchDailyUselessFact(feed.editionDate),
     fetchDailyChessPuzzle(),
     fetchDailyThinkPrompt(feed.editionDate),
     fetchDailyWordOfTheDay(),
+    fetchDailyHebrewWordOfTheDay(),
   ]);
 
   const historyHealth = feed.health.find((h) => h.category === "history_events");
@@ -86,8 +88,9 @@ export default async function HomePage() {
           monthDayLabel={monthDayLabel}
         />
 
-        {/* 2b. Word of the Day */}
+        {/* 2b. Word of the Day (English & Hebrew) */}
         <WordOfTheDaySection word={wordOfTheDay} />
+        <HebrewWordOfTheDaySection word={hebrewWordOfTheDay} />
 
         {/* 3. Today in History */}
         <HistorySection
