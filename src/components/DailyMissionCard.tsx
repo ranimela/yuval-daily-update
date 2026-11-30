@@ -7,6 +7,7 @@ import {
   NewspaperIcon,
   SpeechBubbleIcon,
 } from "@/components/SectionIcons";
+import { getDailyMissionPalette } from "@/lib/missionPalettes";
 
 interface DailyMissionCardProps {
   editionDate: string;
@@ -97,9 +98,16 @@ export const DailyMissionCard = ({
 
   const doneCount = Object.values(completed).filter(Boolean).length;
   const streakDays = doneCount > 0 ? 1 : 0;
+  const palette = getDailyMissionPalette(editionDate);
 
   return (
-    <section className="cartoon-mission-card bg-mission-grid relative flex flex-col gap-3.5 px-4 pb-4 pt-[18px] text-white">
+    <section
+      style={{
+        backgroundColor: palette.cardBg,
+        boxShadow: `6px 6px 0 ${palette.cardShadow}`,
+      }}
+      className="cartoon-mission-card bg-mission-grid relative flex flex-col gap-3.5 px-4 pb-4 pt-[18px] text-white"
+    >
       {/* Decorative Sparkles */}
       <svg
         width="70"
@@ -108,18 +116,21 @@ export const DailyMissionCard = ({
         className="pointer-events-none absolute right-3 top-[62px]"
         aria-hidden="true"
       >
-        <path d="M35 4L41 29L66 35L41 41L35 66L29 41L4 35L29 29Z" fill="#ffd23f" />
+        <path d="M35 4L41 29L66 35L41 41L35 66L29 41L4 35L29 29Z" fill={palette.dateColor} />
         <path
           d="M14 2L16 10L24 12L16 14L14 22L12 14L4 12L12 10Z"
           fill="#fff"
           transform="translate(0 -2)"
         />
-        <path d="M58 50L60 56L66 58L60 60L58 66L56 60L50 58L56 56Z" fill="#3ddbc0" />
+        <path d="M58 50L60 56L66 58L60 60L58 66L56 60L50 58L56 56Z" fill={palette.accentColor} />
       </svg>
 
       {/* Top row */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-dose-teal px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-[2px] text-ink">
+        <span
+          style={{ backgroundColor: palette.accentColor }}
+          className="inline-flex items-center rounded-full px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-[2px] text-ink"
+        >
           DAILY MISSION
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-dose-yellow py-0.5 pl-2 pr-3 text-[13px] font-extrabold text-ink">
@@ -141,10 +152,19 @@ export const DailyMissionCard = ({
 
       {/* Date block */}
       <div className="relative z-10">
-        <p className="m-0 font-headline text-[22px] font-normal uppercase leading-none tracking-[3px] text-dose-teal">
+        <p
+          style={{ color: palette.accentColor }}
+          className="m-0 font-headline text-[22px] font-normal uppercase leading-none tracking-[3px]"
+        >
           {weekdayLabel}
         </p>
-        <h1 className="m-0 mt-1 font-headline text-[84px] font-normal uppercase leading-[0.95] text-dose-yellow [text-shadow:4px_4px_0_#ff595e]">
+        <h1
+          style={{
+            color: palette.dateColor,
+            textShadow: `4px 4px 0 ${palette.dateShadow}`,
+          }}
+          className="m-0 mt-1 font-headline text-[84px] font-normal uppercase leading-[0.95]"
+        >
           {monthDayLabel}
         </h1>
       </div>
