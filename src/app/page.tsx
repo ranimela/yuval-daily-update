@@ -44,8 +44,8 @@ export default async function HomePage() {
     fetchDailyUselessFact(feed.editionDate),
     fetchDailyChessPuzzle(),
     fetchDailyThinkPrompt(feed.editionDate),
-    fetchDailyWordOfTheDay(),
-    fetchDailyHebrewWordOfTheDay(),
+    fetchDailyWordOfTheDay(feed.editionDate),
+    fetchDailyHebrewWordOfTheDay(feed.editionDate),
   ]);
 
   const historyHealth = feed.health.find((h) => h.category === "history_events");

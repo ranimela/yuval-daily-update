@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { sanitizeHttpUrl, sanitizePlainText } from "@/lib/sanitize";
 
 export interface WordOfTheDay {
@@ -72,9 +73,9 @@ export function parseMerriamWebsterWotd(xml: string): WordOfTheDay | null {
 }
 
 /**
- * Fetch today's Word of the Day from Merriam-Webster RSS with a curated fallback.
+ * Fetch today's Word of the Day from Merriam-Webster RSS once per editionDate.
  */
-export async function fetchDailyWordOfTheDay(): Promise<WordOfTheDay> {
+export async function fetchDailyWordOfTheDay(editionDate: string): Promise<WordOfTheDay> {
   const fallback: WordOfTheDay = {
     word: "ephemeral",
     pronunciation: "\\ih-FEM-er-ul\\",
@@ -84,20 +85,32 @@ export async function fetchDailyWordOfTheDay(): Promise<WordOfTheDay> {
     url: "https://www.merriam-webster.com/dictionary/ephemeral",
   };
 
+  const getCached = unstable_cache(
+    async (date: string): Promise<WordOfTheDay> => {
+      const res = await fetch("https://www.merriam-webster.com/wotd/feed/rss2", {
+        headers: {
+          Accept: "application/rss+xml, application/xml, text/xml",
+          "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+        },
+        signal: AbortSignal.timeout(4500),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(`Merriam-Webster RSS HTTP ${res.status} for ${date}`);
+      }
+      const xml = await res.text();
+      const parsed = parseMerriamWebsterWotd(xml);
+      if (!parsed) {
+        throw new Error(`Merriam-Webster RSS parse failed for ${date}`);
+      }
+      return parsed;
+    },
+    ["english-wotd"],
+    { revalidate: 86400 }
+  );
+
   try {
-    const res = await fetch("https://www.merriam-webster.com/wotd/feed/rss2", {
-      headers: {
-        Accept: "application/rss+xml, application/xml, text/xml",
-        "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
-      },
-      signal: AbortSignal.timeout(4500),
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) {
-      return fallback;
-    }
-    const xml = await res.text();
-    return parseMerriamWebsterWotd(xml) ?? fallback;
+    return await getCached(editionDate);
   } catch {
     return fallback;
   }
@@ -178,9 +191,11 @@ export function parseMilonOnlineEntryDescription(html: string): string | null {
 }
 
 /**
- * Scrape today's Hebrew Word of the Day from milononline.net once per day.
+ * Scrape today's Hebrew Word of the Day from milononline.net once per editionDate.
  */
-export async function fetchDailyHebrewWordOfTheDay(): Promise<HebrewWordOfTheDay> {
+export async function fetchDailyHebrewWordOfTheDay(
+  editionDate: string
+): Promise<HebrewWordOfTheDay> {
   const fallback: HebrewWordOfTheDay = {
     word: "הַשְׁרָאָה",
     grammar: 'ש"ע; נ\'',
@@ -188,48 +203,56 @@ export async function fetchDailyHebrewWordOfTheDay(): Promise<HebrewWordOfTheDay
     url: "https://www.milononline.net",
   };
 
-  try {
-    const res = await fetch("https://www.milononline.net", {
-      headers: {
-        Accept: "text/html,application/xhtml+xml",
-        "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
-      },
-      signal: AbortSignal.timeout(5000),
-      next: { revalidate: 86400 },
-    });
-    if (!res.ok) {
-      return fallback;
-    }
-    const html = await res.text();
-    const parsed = parseMilonOnlineWotd(html);
-    if (!parsed) {
-      return fallback;
-    }
-
-    // Homepage snippet is sometimes ellipsized; try fetching the full meta description if needed.
-    if ((parsed.definition.endsWith("…") || parsed.definition.endsWith("...")) && parsed.url) {
-      try {
-        const entryRes = await fetch(parsed.url, {
-          headers: {
-            Accept: "text/html,application/xhtml+xml",
-            "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
-          },
-          signal: AbortSignal.timeout(3000),
-          next: { revalidate: 86400 },
-        });
-        if (entryRes.ok) {
-          const entryHtml = await entryRes.text();
-          const fullDef = parseMilonOnlineEntryDescription(entryHtml);
-          if (fullDef && fullDef.length >= parsed.definition.length) {
-            return { ...parsed, definition: fullDef };
-          }
-        }
-      } catch {
-        // Keep the homepage definition if the entry page times out.
+  const getCached = unstable_cache(
+    async (date: string): Promise<HebrewWordOfTheDay> => {
+      const res = await fetch("https://www.milononline.net", {
+        headers: {
+          Accept: "text/html,application/xhtml+xml",
+          "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+        },
+        signal: AbortSignal.timeout(5000),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(`milononline.net HTTP ${res.status} for ${date}`);
       }
-    }
+      const html = await res.text();
+      const parsed = parseMilonOnlineWotd(html);
+      if (!parsed) {
+        throw new Error(`milononline.net parse failed for ${date}`);
+      }
 
-    return parsed;
+      // Homepage snippet is sometimes ellipsized; try fetching the full meta description if needed.
+      if ((parsed.definition.endsWith("…") || parsed.definition.endsWith("...")) && parsed.url) {
+        try {
+          const entryRes = await fetch(parsed.url, {
+            headers: {
+              Accept: "text/html,application/xhtml+xml",
+              "User-Agent": "YuvalDailyUpdate/1.0 (https://yuval.melameds.net)",
+            },
+            signal: AbortSignal.timeout(3000),
+            cache: "no-store",
+          });
+          if (entryRes.ok) {
+            const entryHtml = await entryRes.text();
+            const fullDef = parseMilonOnlineEntryDescription(entryHtml);
+            if (fullDef && fullDef.length >= parsed.definition.length) {
+              return { ...parsed, definition: fullDef };
+            }
+          }
+        } catch {
+          // Keep the homepage definition if the entry page times out.
+        }
+      }
+
+      return parsed;
+    },
+    ["hebrew-wotd"],
+    { revalidate: 86400 }
+  );
+
+  try {
+    return await getCached(editionDate);
   } catch {
     return fallback;
   }
