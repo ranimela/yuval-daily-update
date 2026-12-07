@@ -64,7 +64,7 @@ export const HistorySection = ({ items, health, editionDate }: HistorySectionPro
           </span>
           <h2
             id="history-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             TODAY IN HISTORY
           </h2>
@@ -125,7 +125,7 @@ export const HistorySection = ({ items, health, editionDate }: HistorySectionPro
                     {item.year ?? "—"}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="m-0 break-words text-[16px] font-semibold leading-[1.45] text-ink">
+                    <p className="m-0 break-words text-[17px] font-semibold leading-[1.45] text-ink">
                       {item.summary}
                     </p>
                     {item.externalUrl ? (
@@ -133,7 +133,7 @@ export const HistorySection = ({ items, health, editionDate }: HistorySectionPro
                         href={item.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-extrabold text-ink underline decoration-2 underline-offset-4 hover:text-[#333]"
+                        className="mt-1 inline-flex min-h-[44px] items-center text-[14px] font-extrabold text-ink underline decoration-2 underline-offset-4 hover:text-[#333]"
                       >
                         Read on {item.sourceLabel} →
                       </a>

@@ -20,7 +20,7 @@ export const TermSection = ({ term }: TermSectionProps) => {
           </span>
           <h2
             id="term-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             TERM OF THE DAY
           </h2>
@@ -37,16 +37,16 @@ export const TermSection = ({ term }: TermSectionProps) => {
           </h3>
         </div>
 
-        <p className="m-0 text-[18px] font-semibold leading-[1.45] text-ink">{term.definition}</p>
+        <p className="m-0 text-[17px] font-semibold leading-[1.45] text-ink">{term.definition}</p>
 
         <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
-          <p className="m-0 mb-1 text-[12px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
+          <p className="m-0 mb-1 text-[14px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
             Real-world example
           </p>
-          <p className="m-0 text-[16px] font-bold leading-snug text-ink">{term.example}</p>
+          <p className="m-0 text-[17px] font-bold leading-[1.45] text-ink">{term.example}</p>
         </div>
 
-        <p className="m-0 text-[16px] font-semibold text-ink">
+        <p className="m-0 text-[17px] font-semibold leading-[1.45] text-ink">
           <strong className="font-extrabold">Why it matters:</strong> {term.whyItMatters}
         </p>
 
@@ -59,7 +59,7 @@ export const TermSection = ({ term }: TermSectionProps) => {
           >
             Explore on Wikipedia →
           </a>
-          <p className="m-0 text-[13px] font-semibold text-ink/80">
+          <p className="m-0 text-[14px] font-semibold text-ink/80">
             The term rotates between Math, Statistics and Technology.
           </p>
         </div>

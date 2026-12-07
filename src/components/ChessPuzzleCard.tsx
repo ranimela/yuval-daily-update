@@ -22,7 +22,7 @@ export const ChessPuzzleCard = ({ puzzle }: { puzzle: ChessPuzzle }) => {
           </span>
           <h3
             id="chess-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             CHESS PUZZLE
           </h3>
@@ -71,7 +71,7 @@ export const ChessPuzzleCard = ({ puzzle }: { puzzle: ChessPuzzle }) => {
           </button>
         </div>
 
-        <p className="m-0 text-[13px] font-semibold text-ink/80">
+        <p className="m-0 text-[14px] font-semibold text-ink/80">
           Puzzle source: Chess.com daily puzzle.
         </p>
       </div>

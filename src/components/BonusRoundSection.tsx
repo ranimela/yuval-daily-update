@@ -53,7 +53,7 @@ export const BonusRoundSection = ({
             </span>
             <h3
               id="fact-heading"
-              className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+              className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
             >
               USELESS FACT
             </h3>
@@ -64,10 +64,10 @@ export const BonusRoundSection = ({
         </div>
 
         <div className="flex flex-col gap-3 p-4">
-          <span className="inline-flex self-start rounded-full bg-ink px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-[1px] text-dose-yellow">
+          <span className="inline-flex self-start rounded-full bg-ink px-3 py-0.5 text-[14px] font-extrabold uppercase tracking-[1px] text-dose-yellow">
             DID YOU KNOW?
           </span>
-          <p className="m-0 text-[20px] font-extrabold leading-[1.3] text-ink">{fact}</p>
+          <p className="m-0 text-[17px] font-bold leading-[1.45] text-ink">{fact}</p>
         </div>
       </section>
 
@@ -117,7 +117,7 @@ export const BonusRoundSection = ({
               </div>
             </div>
 
-            <p className="m-0 text-[16px] font-extrabold leading-[1.4] text-ink">
+            <p className="m-0 text-[17px] font-bold leading-[1.45] text-ink">
               {scientist.blurb}
             </p>
 

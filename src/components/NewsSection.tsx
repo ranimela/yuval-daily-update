@@ -60,7 +60,7 @@ export const NewsSection = ({ items, health }: NewsSectionProps) => {
           </span>
           <h2
             id="news-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             NEWS FEED
           </h2>
@@ -110,7 +110,7 @@ export const NewsSection = ({ items, health }: NewsSectionProps) => {
                 key={item.id}
                 className="cartoon-inner flex flex-col gap-1.5 bg-[#f7f7f7] p-3 shadow-inner"
               >
-                <div className="flex items-center gap-2 text-[13px] font-extrabold">
+                <div className="flex items-center gap-2 text-[14px] font-extrabold">
                   <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-ink font-headline text-[17px] font-normal text-dose-yellow">
                     {idx + 1}
                   </span>
@@ -123,7 +123,7 @@ export const NewsSection = ({ items, health }: NewsSectionProps) => {
                 <h3
                   dir={item.direction}
                   lang={item.language}
-                  className="m-0 break-words font-hebrew text-[18px] font-extrabold leading-[1.25] text-ink"
+                  className="m-0 break-words font-hebrew text-[17px] font-extrabold leading-[1.35] text-ink"
                 >
                   {item.title}
                 </h3>
@@ -133,7 +133,7 @@ export const NewsSection = ({ items, health }: NewsSectionProps) => {
                     href={item.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center text-[15px] font-extrabold text-ink underline decoration-2 underline-offset-4 hover:text-[#333]"
+                    className="inline-flex min-h-[44px] items-center text-[14px] font-extrabold text-ink underline decoration-2 underline-offset-4 hover:text-[#333]"
                   >
                     Read the story
                   </a>
@@ -143,7 +143,7 @@ export const NewsSection = ({ items, health }: NewsSectionProps) => {
           </div>
         )}
 
-        <p className="m-0 text-[13px] font-semibold text-ink/80">
+        <p className="m-0 text-[14px] font-semibold text-ink/80">
           Sources are picked by a parent. Kid-appropriate feeds only.
         </p>
       </div>

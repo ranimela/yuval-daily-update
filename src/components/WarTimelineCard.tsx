@@ -37,7 +37,7 @@ export const WarTimelineCard = ({ variant, entries, editionDate }: WarTimelineCa
           </span>
           <h2
             id={headingId}
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             {title}
           </h2>
@@ -58,7 +58,7 @@ export const WarTimelineCard = ({ variant, entries, editionDate }: WarTimelineCa
                 >
                   {entry.year}
                 </span>
-                <p className="m-0 min-w-0 flex-1 break-words text-[16px] font-semibold leading-[1.45] text-ink">
+                <p className="m-0 min-w-0 flex-1 break-words text-[17px] font-semibold leading-[1.45] text-ink">
                   {entry.text}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export const WarTimelineCard = ({ variant, entries, editionDate }: WarTimelineCa
           ))}
         </ul>
 
-        <p className="m-0 border-t-2 border-ink/15 pt-2 text-[13px] font-semibold text-ink/80">
+        <p className="m-0 border-t-2 border-ink/15 pt-2 text-[14px] font-semibold text-ink/80">
           {footnote}
         </p>
       </div>

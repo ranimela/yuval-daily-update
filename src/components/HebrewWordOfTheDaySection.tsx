@@ -31,14 +31,14 @@ export const HebrewWordOfTheDaySection = ({ word }: { word: HebrewWordOfTheDay }
           {word.word}
         </h3>
 
-        <p className="m-0 text-[18px] font-semibold leading-[1.5] text-ink">{word.definition}</p>
+        <p className="m-0 text-[17px] font-semibold leading-[1.45] text-ink">{word.definition}</p>
 
         {word.grammar ? (
           <div className="rounded-[10px] border-r-[5px] border-dose-teal bg-dose-bubble-teal/70 px-3.5 py-3">
-            <p className="m-0 mb-1 text-[12px] font-extrabold text-[#0f5e52]">
+            <p className="m-0 mb-1 text-[14px] font-extrabold text-[#0f5e52]">
               דקדוק ונטייה
             </p>
-            <p className="m-0 text-[15px] font-bold leading-snug text-ink">{word.grammar}</p>
+            <p className="m-0 text-[14px] font-bold leading-snug text-ink">{word.grammar}</p>
           </div>
         ) : null}
 
@@ -53,7 +53,7 @@ export const HebrewWordOfTheDaySection = ({ word }: { word: HebrewWordOfTheDay }
               לערך המלא במילון אבניאון ←
             </a>
           ) : null}
-          <p className="m-0 text-[13px] font-semibold text-ink/80">
+          <p className="m-0 text-[14px] font-semibold text-ink/80">
             מקור: מילון אבניאון (milononline.net).
           </p>
         </div>

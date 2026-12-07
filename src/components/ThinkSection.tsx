@@ -47,7 +47,7 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
           </span>
           <h2
             id="think-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             THINK ABOUT IT
           </h2>
@@ -63,7 +63,7 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
         </h3>
 
         <div className="relative mb-2 rounded-[20px] border-[3px] border-ink bg-dose-bubble-teal px-4 py-3.5">
-          <p className="m-0 text-[18px] font-semibold leading-[1.45] text-ink">
+          <p className="m-0 text-[17px] font-semibold leading-[1.45] text-ink">
             {prompt.question}
           </p>
           <span
@@ -73,10 +73,10 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
         </div>
 
         <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
-          <p className="mb-1 text-[12px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
+          <p className="mb-1 text-[14px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
             Two ways to see it
           </p>
-          <ul className="space-y-1 text-[16px] font-bold text-ink">
+          <ul className="space-y-1 text-[17px] font-bold leading-[1.45] text-ink">
             {prompt.twoWays.map((way) => (
               <li key={way}>• {way}</li>
             ))}
@@ -84,7 +84,7 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
         </div>
 
         <div>
-          <label htmlFor="take" className="block text-[15px] font-extrabold text-ink">
+          <label htmlFor="take" className="block text-[14px] font-extrabold text-ink">
             What is your take?
           </label>
           <textarea

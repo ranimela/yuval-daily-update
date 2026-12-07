@@ -16,7 +16,7 @@ export const WordOfTheDaySection = ({ word }: { word: WordOfTheDay }) => {
           </span>
           <h2
             id="wotd-heading"
-            className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
+            className="m-0 font-headline text-[24px] font-normal uppercase leading-none tracking-[1px] text-ink"
           >
             WORD OF THE DAY
           </h2>
@@ -38,14 +38,14 @@ export const WordOfTheDaySection = ({ word }: { word: WordOfTheDay }) => {
           ) : null}
         </div>
 
-        <p className="m-0 text-[18px] font-semibold leading-[1.45] text-ink">{word.definition}</p>
+        <p className="m-0 text-[17px] font-semibold leading-[1.45] text-ink">{word.definition}</p>
 
         {word.example ? (
           <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
-            <p className="m-0 mb-1 text-[12px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
+            <p className="m-0 mb-1 text-[14px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
               Example
             </p>
-            <p className="m-0 text-[16px] font-bold leading-snug text-ink">{word.example}</p>
+            <p className="m-0 text-[17px] font-bold leading-[1.45] text-ink">{word.example}</p>
           </div>
         ) : null}
 
@@ -60,7 +60,7 @@ export const WordOfTheDaySection = ({ word }: { word: WordOfTheDay }) => {
               See on Merriam-Webster →
             </a>
           ) : null}
-          <p className="m-0 text-[13px] font-semibold text-ink/80">
+          <p className="m-0 text-[14px] font-semibold text-ink/80">
             Source: Merriam-Webster Word of the Day.
           </p>
         </div>
