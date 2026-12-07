@@ -1,10 +1,9 @@
 import { ChessPuzzleCard } from "@/components/ChessPuzzleCard";
-import { FlaskIcon, StarIcon, TempleIcon } from "@/components/SectionIcons";
-import type { ChessPuzzle, RomanFact, ScientistEntry } from "@/lib/bonusData";
+import { FlaskIcon, StarIcon } from "@/components/SectionIcons";
+import type { ChessPuzzle, ScientistEntry } from "@/lib/bonusData";
 
 interface BonusRoundSectionProps {
   fact: string;
-  romanFact: RomanFact;
   chessPuzzle: ChessPuzzle;
   scientist: ScientistEntry | null;
 }
@@ -26,7 +25,6 @@ const FourPointStar = () => (
 
 export const BonusRoundSection = ({
   fact,
-  romanFact,
   chessPuzzle,
   scientist,
 }: BonusRoundSectionProps) => {
@@ -73,42 +71,7 @@ export const BonusRoundSection = ({
         </div>
       </section>
 
-      {/* 2. Roman Empire Fact */}
-      <section id="roman" dir="ltr" aria-labelledby="roman-heading" className="cartoon-card scroll-mt-4">
-        <div className="bg-halftone flex flex-wrap items-center justify-between gap-2 border-b-4 border-ink bg-dose-orange p-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border-[3px] border-ink bg-white">
-              <TempleIcon size={20} />
-            </span>
-            <h3
-              id="roman-heading"
-              className="m-0 font-headline text-[25px] font-normal uppercase leading-none tracking-[1px] text-ink"
-            >
-              ROMAN EMPIRE FACT
-            </h3>
-          </div>
-          <span className="inline-flex items-center rounded-full bg-ink px-3 py-0.5 text-[14px] font-extrabold uppercase text-white">
-            ROME
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-3 p-4">
-          <span className="inline-flex self-start rounded-full bg-ink px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-[1px] text-dose-orange">
-            ROME FACT
-          </span>
-          <p className="m-0 text-[20px] font-extrabold leading-[1.3] text-ink">{romanFact.fact}</p>
-          <a
-            href={romanFact.wikipediaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cartoon-tab-chip inline-flex min-h-[44px] self-start items-center bg-white px-4 text-sm font-extrabold text-ink no-underline hover:bg-dose-yellow/30"
-          >
-            Read more on Wikipedia →
-          </a>
-        </div>
-      </section>
-
-      {/* 3. Chess Puzzle */}
+      {/* 2. Chess Puzzle */}
       <ChessPuzzleCard puzzle={chessPuzzle} />
 
       {/* 4. Scientist Born Today (conditional) */}

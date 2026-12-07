@@ -14,7 +14,6 @@ import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import {
   fetchDailyChessPuzzle,
   fetchDailyUselessFact,
-  getDailyRomanFact,
   getScientistBornToday,
 } from "@/lib/bonusData";
 import {
@@ -60,7 +59,6 @@ export default async function HomePage() {
     .toUpperCase();
 
   const dailyTerm = getDailyTerm(feed.editionDate);
-  const romanFact = getDailyRomanFact(feed.editionDate);
   const scientist = getScientistBornToday(feed.editionDate);
   const warTimelines = getWarTimelineEntries(feed.editionDate);
   const generalHistoryItems = feed.historyEvents.filter((item) => !isWarEvent(item));
@@ -123,14 +121,13 @@ export default async function HomePage() {
         {/* 7. Bonus Round */}
         <BonusRoundSection
           fact={dailyFact}
-          romanFact={romanFact}
           chessPuzzle={chessPuzzle}
           scientist={scientist}
         />
 
         {/* 8. Footer and grass strip */}
         <footer className="px-2 pt-1 text-center text-[13px] font-semibold text-ink">
-          History, Roman facts and scientists: Wikipedia and Wikidata (CC BY-SA). News: Haaretz RSS. Chess: Chess.com.
+          History and scientists: Wikipedia and Wikidata (CC BY-SA). News: Haaretz RSS. Chess: Chess.com.
         </footer>
 
         <svg

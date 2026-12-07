@@ -1,12 +1,6 @@
-import romanFacts from "@/data/roman-facts.json";
 import scientistsByDate from "@/data/scientists.json";
-import { getDailyUselessFact, getDayIndex } from "@/lib/dailyCurated";
+import { getDailyUselessFact } from "@/lib/dailyCurated";
 import { sanitizeHttpUrl, sanitizePlainText } from "@/lib/sanitize";
-
-export interface RomanFact {
-  fact: string;
-  wikipediaUrl: string;
-}
 
 export interface ChessPuzzle {
   title: string;
@@ -43,11 +37,6 @@ const UNSAFE_FACT_WORDS = [
 function isKidAppropriate(text: string): boolean {
   const lower = text.toLowerCase();
   return !UNSAFE_FACT_WORDS.some((w) => new RegExp(`\\b${w}\\b`, "i").test(lower));
-}
-
-export function getDailyRomanFact(editionDate: string): RomanFact {
-  const list = romanFacts as RomanFact[];
-  return list[getDayIndex(editionDate) % list.length];
 }
 
 export function getScientistBornToday(editionDate: string): ScientistEntry | null {
