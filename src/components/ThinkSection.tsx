@@ -72,8 +72,8 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
           />
         </div>
 
-        <div className="cartoon-inner bg-dose-yellow p-3">
-          <p className="mb-1 text-[13px] font-extrabold uppercase tracking-wide text-ink">
+        <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
+          <p className="mb-1 text-[12px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
             Two ways to see it
           </p>
           <ul className="space-y-1 text-[16px] font-bold text-ink">

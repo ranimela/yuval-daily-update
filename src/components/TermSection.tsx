@@ -39,10 +39,10 @@ export const TermSection = ({ term }: TermSectionProps) => {
 
         <p className="m-0 text-[18px] font-semibold leading-[1.45] text-ink">{term.definition}</p>
 
-        <div className="cartoon-inner bg-dose-yellow p-3">
-          <span className="mb-2 inline-block rounded-full bg-ink px-3 py-0 text-[13px] font-extrabold uppercase tracking-[1px] text-dose-yellow">
-            Example
-          </span>
+        <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
+          <p className="m-0 mb-1 text-[12px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
+            Real-world example
+          </p>
           <p className="m-0 text-[16px] font-bold leading-snug text-ink">{term.example}</p>
         </div>
 
@@ -55,9 +55,9 @@ export const TermSection = ({ term }: TermSectionProps) => {
             href={term.detailUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center text-sm font-extrabold text-ink underline decoration-2 underline-offset-4 hover:text-[#333]"
+            className="inline-flex min-h-[44px] items-center rounded-full border-[3px] border-ink bg-ink px-4 py-2 text-sm font-extrabold text-dose-yellow no-underline shadow-[3px_3px_0_#b79cf2] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px]"
           >
-            Learn more on Wikipedia →
+            Explore on Wikipedia →
           </a>
           <p className="m-0 text-[13px] font-semibold text-ink/80">
             The term rotates between Math, Statistics and Technology.

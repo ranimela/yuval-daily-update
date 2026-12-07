@@ -1,7 +1,5 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import {
+  BookOpenIcon,
   HourglassIcon,
   LightbulbIcon,
   NewspaperIcon,
@@ -27,25 +25,25 @@ const QUESTS: Array<{
     id: "history",
     label: "History",
     href: "#history",
-    icon: <HourglassIcon size={18} />,
+    icon: <HourglassIcon size={16} />,
   },
   {
     id: "news",
     label: "News",
     href: "#news",
-    icon: <NewspaperIcon size={18} />,
+    icon: <NewspaperIcon size={16} />,
   },
   {
     id: "term",
     label: "Term of the day",
     href: "#term",
-    icon: <LightbulbIcon size={18} />,
+    icon: <LightbulbIcon size={16} />,
   },
   {
     id: "think",
     label: "Think about it",
     href: "#think",
-    icon: <SpeechBubbleIcon size={18} />,
+    icon: <SpeechBubbleIcon size={16} />,
   },
 ];
 
@@ -54,44 +52,6 @@ export const DailyMissionCard = ({
   weekdayLabel,
   monthDayLabel,
 }: DailyMissionCardProps) => {
-  const storageKey = `daily-dose-mission:${editionDate}`;
-  const [completed, setCompleted] = useState<Record<QuestId, boolean>>({
-    history: false,
-    news: false,
-    term: false,
-    think: false,
-  });
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<Record<QuestId, boolean>>;
-        setCompleted({
-          history: Boolean(parsed.history),
-          news: Boolean(parsed.news),
-          term: Boolean(parsed.term),
-          think: Boolean(parsed.think),
-        });
-      }
-    } catch {
-      // Ignore storage read errors
-    }
-  }, [storageKey]);
-
-  const markQuestDone = (id: QuestId, toggle = false) => {
-    setCompleted((prev) => {
-      const next = { ...prev, [id]: toggle ? !prev[id] : true };
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
-  };
-
-  const doneCount = Object.values(completed).filter(Boolean).length;
   const palette = getDailyMissionPalette(editionDate);
 
   return (
@@ -100,7 +60,7 @@ export const DailyMissionCard = ({
         backgroundColor: palette.cardBg,
         boxShadow: `6px 6px 0 ${palette.cardShadow}`,
       }}
-      className="cartoon-mission-card bg-mission-grid relative flex flex-col gap-3.5 px-4 pb-4 pt-[18px] text-white"
+      className="cartoon-mission-card bg-mission-grid relative flex flex-col gap-3 px-4 pb-4 pt-[18px] text-white"
     >
       {/* Decorative Sparkles */}
       <svg
@@ -158,74 +118,65 @@ export const DailyMissionCard = ({
       </div>
 
       {/* Greeting */}
-      <p className="relative z-10 m-0 text-[18px] font-extrabold leading-[1.35] text-white">
-        Good morning, Yuval! Four things to get your brain going.
+      <p className="relative z-10 m-0 text-[17px] font-extrabold leading-[1.35] text-white">
+        Good morning, Yuval! Jump straight into today&apos;s dose:
       </p>
 
-      {/* Quest tiles */}
-      <div className="relative z-10 grid grid-cols-2 gap-2.5">
-        {QUESTS.map((quest) => {
-          const isDone = completed[quest.id];
-          return (
-            <div
-              key={quest.id}
-              style={{ backgroundColor: palette.tileColors[quest.id] }}
-              className="relative flex min-h-[92px] flex-col justify-between gap-2 rounded-[14px] border-[3px] border-ink p-2.5 text-ink shadow-tile"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full border-[3px] border-ink bg-white">
-                  {quest.icon}
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={isDone}
-                  aria-label={`Mark ${quest.label} as ${isDone ? "not done" : "done"}`}
-                  onClick={() => markQuestDone(quest.id, true)}
-                  className={`flex h-6 w-6 items-center justify-center rounded-full border-[3px] border-ink transition ${
-                    isDone ? "bg-ink text-dose-yellow" : "bg-white text-transparent"
-                  }`}
-                >
-                  <svg
-                    aria-hidden="true"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </button>
-              </div>
-
-              <a
-                href={quest.href}
-                onClick={() => markQuestDone(quest.id, false)}
-                className="text-[16px] font-extrabold leading-[1.2] text-ink no-underline hover:underline"
-              >
+      {/* Compact quick-jump tiles */}
+      <div className="relative z-10 grid grid-cols-2 gap-2">
+        {QUESTS.map((quest) => (
+          <a
+            key={quest.id}
+            href={quest.href}
+            style={{ backgroundColor: palette.tileColors[quest.id] }}
+            className="flex min-h-[44px] items-center justify-between gap-1.5 rounded-[12px] border-[3px] border-ink px-2.5 py-2 text-ink no-underline shadow-[2px_2px_0_#ffffff] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px]"
+          >
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="shrink-0" aria-hidden="true">
+                {quest.icon}
+              </span>
+              <span className="truncate text-[13px] font-extrabold leading-tight">
                 {quest.label}
-              </a>
-            </div>
-          );
-        })}
+              </span>
+            </span>
+            <span className="shrink-0 text-[13px] font-extrabold" aria-hidden="true">
+              ↓
+            </span>
+          </a>
+        ))}
       </div>
 
-      {/* Progress */}
-      <div className="relative z-10 flex flex-col gap-1.5">
-        <p className="m-0 text-[13px] font-extrabold text-white">{doneCount} of 4 done</p>
-        <div className="flex gap-1.5" aria-hidden="true">
-          {QUESTS.map((quest, idx) => (
-            <span
-              key={quest.id}
-              className={`h-3 flex-1 rounded-[6px] border-2 border-white transition ${
-                idx < doneCount ? "bg-dose-yellow" : "bg-white/15"
-              }`}
-            />
-          ))}
-        </div>
+      {/* Word of the Day quick-jumps */}
+      <div className="relative z-10 grid grid-cols-2 gap-2">
+        <a
+          href="#wotd"
+          className="flex min-h-[44px] items-center justify-between gap-1.5 rounded-[12px] border-[3px] border-ink bg-white px-2.5 py-2 text-[13px] font-extrabold text-ink no-underline shadow-[2px_2px_0_#ffd23f] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px]"
+        >
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="shrink-0" aria-hidden="true">
+              <BookOpenIcon size={16} />
+            </span>
+            <span className="truncate">English Word</span>
+          </span>
+          <span className="shrink-0" aria-hidden="true">
+            ↓
+          </span>
+        </a>
+        <a
+          href="#wotd-he"
+          dir="rtl"
+          className="flex min-h-[44px] items-center justify-between gap-1.5 rounded-[12px] border-[3px] border-ink bg-white px-2.5 py-2 font-hebrew text-[13px] font-extrabold text-ink no-underline shadow-[2px_2px_0_#ffd23f] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px]"
+        >
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="shrink-0 font-black" aria-hidden="true">
+              א
+            </span>
+            <span className="truncate">מילת היום</span>
+          </span>
+          <span className="shrink-0" aria-hidden="true">
+            ↓
+          </span>
+        </a>
       </div>
     </section>
   );
