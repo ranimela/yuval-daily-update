@@ -92,7 +92,6 @@ export const DailyMissionCard = ({
   };
 
   const doneCount = Object.values(completed).filter(Boolean).length;
-  const streakDays = doneCount > 0 ? 1 : 0;
   const palette = getDailyMissionPalette(editionDate);
 
   return (
@@ -136,21 +135,6 @@ export const DailyMissionCard = ({
           className="inline-flex items-center rounded-full px-3 py-0.5 text-[13px] font-extrabold uppercase tracking-[2px] text-ink"
         >
           DAILY MISSION
-        </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-dose-yellow py-0.5 pl-2 pr-3 text-[13px] font-extrabold text-ink">
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="#ff8a3d"
-            stroke="#111111"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          >
-            <path d="M12 2c1 4-3 5-3 9a5 5 0 0 0 10 0c0-2-1-3-2-4 0 2-1 3-2 3 1-3 0-6-3-8z" />
-          </svg>
-          {streakDays}-day streak
         </span>
       </div>
 
