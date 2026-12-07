@@ -79,22 +79,6 @@ export const StarIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-export const TempleIcon = ({ size = 20 }: { size?: number }) => (
-  <svg
-    aria-hidden="true"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#111111"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M3 21h18M5 21V9M19 21V9M9 21V9M15 21V9M3 9h18L12 3z" />
-  </svg>
-);
-
 export const ChessPawnIcon = ({ size = 20 }: { size?: number }) => (
   <svg
     aria-hidden="true"
