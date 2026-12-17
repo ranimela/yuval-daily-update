@@ -116,7 +116,7 @@ export default async function HomePage() {
         <TermSection term={dailyTerm} />
 
         {/* 6. Think About It */}
-        <ThinkSection prompt={dailyThink} editionDate={feed.editionDate} />
+        <ThinkSection prompt={dailyThink} />
 
         {/* 7. Bonus Round */}
         <BonusRoundSection

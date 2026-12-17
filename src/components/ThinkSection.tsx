@@ -1,38 +1,11 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { SpeechBubbleIcon } from "@/components/SectionIcons";
 import type { DailyThinkPrompt } from "@/lib/dailyCurated";
 
 interface ThinkSectionProps {
   prompt: DailyThinkPrompt;
-  editionDate: string;
 }
 
-export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
-  const storageKey = `daily-dose-take:${editionDate}`;
-  const [take, setTake] = useState("");
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(storageKey);
-      if (saved) {
-        setTake(saved);
-      }
-    } catch {
-      // Ignore storage access errors in private browsing
-    }
-  }, [storageKey]);
-
-  const handleChange = (value: string) => {
-    setTake(value);
-    try {
-      window.localStorage.setItem(storageKey, value);
-    } catch {
-      // Ignore storage quota errors
-    }
-  };
-
+export const ThinkSection = ({ prompt }: ThinkSectionProps) => {
   return (
     <section
       id="think"
@@ -69,31 +42,6 @@ export const ThinkSection = ({ prompt, editionDate }: ThinkSectionProps) => {
           <span
             aria-hidden="true"
             className="absolute -bottom-[11px] left-[30px] h-[18px] w-[18px] rotate-45 border-b-[3px] border-r-[3px] border-ink bg-dose-bubble-teal"
-          />
-        </div>
-
-        <div className="rounded-[10px] border-l-[5px] border-dose-yellow bg-[#fff3cc] px-3.5 py-3">
-          <p className="mb-1 text-[14px] font-extrabold uppercase tracking-[1px] text-[#6b4e00]">
-            Two ways to see it
-          </p>
-          <ul className="space-y-1 text-[17px] font-bold leading-[1.45] text-ink">
-            {prompt.twoWays.map((way) => (
-              <li key={way}>• {way}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <label htmlFor="take" className="block text-[14px] font-extrabold text-ink">
-            What is your take?
-          </label>
-          <textarea
-            id="take"
-            rows={3}
-            value={take}
-            onChange={(e) => handleChange(e.target.value)}
-            placeholder="Write your answer here"
-            className="mt-1.5 box-border w-full resize-none rounded-[14px] border-[3px] border-ink bg-white p-3 text-[16px] font-semibold text-ink placeholder:text-ink/45 focus:outline-none focus:ring-4 focus:ring-dose-teal/50"
           />
         </div>
 
